@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>SOL MUSIC RADIO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101010;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+ min-height:100vh;display:flex;justify-content:center;
+}
+.app{width:100%;max-width:480px;padding:35px 22px}
+.logo{color:#dfb957;font-size:34px;font-weight:bold;letter-spacing:3px;margin-top:25px}
+.slogan{color:#d6bd83;font-size:13px;letter-spacing:2px;margin-top:10px}
+.line{height:1px;background:#9e7b35;margin:30px 0}
+.disc{
+ width:230px;height:230px;border-radius:50%;
+ margin:35px auto;background:
+ repeating-radial-gradient(circle,#171717 0 3px,#333 4px 5px);
+ border:5px solid #b58b39;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 35px #9b742b55;
+}
+.center{
+ width:85px;height:85px;border-radius:50%;
+ background:linear-gradient(135deg,#f4d88d,#98702b);
+ display:flex;align-items:center;justify-content:center;
+ color:#171717;font-weight:bold;font-size:12px;
+}
+h2{color:#e4c477;font-size:22px}
+#song{font-size:17px;margin:12px 0;color:white}
+#artist{font-size:14px;color:#aaa}
+button{
+ border:0;border-radius:50%;width:76px;height:76px;
+ background:linear-gradient(135deg,#f3d58a,#a47726);
+ color:#111;font-size:29px;margin:25px 0;
+}
+.status{color:#d6b45e;font-size:12px;letter-spacing:2px}
+#message{font-size:12px;color:#aaa;margin:12px}
+.footer{color:#777;font-size:12px;margin-top:35px}
+a{color:#d9b65e;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="logo">SOL MUSIC RADIO</div>
+ <div class="slogan">LA BANDA SONORA DE TU VIDA</div>
+ <div class="line"></div>
+
+ <div class="disc">
+  <div class="center">SOL<br>RADIO</div>
+ </div>
+
+ <div class="status">● TRANSMISIÓN EN VIVO</div>
+ <h2>Sonando ahora</h2>
+ <div id="song">SOL MUSIC RADIO</div>
+ <div id="artist">La música que te acompaña</div>
+
+ <button id="play" onclick="toggleRadio()">▶</button>
+ <div id="message">Presioná PLAY para escuchar</div>
+
+ <div class="line"></div>
+ <div class="footer">
+  SOL MUSIC RADIO · Rosario, Argentina<br><br>
+  <a href="https://solmusicradio.com.ar/">VISITAR NUESTRA WEB</a>
+ </div>
+</div>
+
+<audio id="radio" preload="none"
+ src="https://radios.solumedia.com:6128/stream"></audio>
+
+<script>
+const radio=document.getElementById("radio");
+const play=document.getElementById("play");
+const message=document.getElementById("message");
+
+function toggleRadio(){
+ if(radio.paused){
+  message.textContent="Conectando con la radio...";
+  radio.play().then(()=>{
+   play.textContent="Ⅱ";
+   message.textContent="Estás escuchando SOL MUSIC RADIO";
+  }).catch(()=>{
+   message.textContent="No se pudo conectar. Revisá tu conexión.";
+  });
+ }else{
+  radio.pause();
+  play.textContent="▶";
+  message.textContent="Reproducción pausada";
+ }
+}
+
+radio.addEventListener("error",()=>{
+ message.textContent="Error de conexión con el streaming";
+});
+radio.addEventListener("waiting",()=>{
+ message.textContent="Conectando...";
+});
+radio.addEventListener("playing",()=>{
+ message.textContent="Estás escuchando SOL MUSIC RADIO";
+ play.textContent="Ⅱ";
+});
+radio.addEventListener("pause",()=>{
+ play.textContent="▶";
+});
+</script>
+</body>
+</html>
